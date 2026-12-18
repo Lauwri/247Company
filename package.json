@@ -1,8 +1,8 @@
 {
-  "name": "nosto-uotilan-nosto-palvelu",
+  "name": "nostot-24-7",
   "version": "1.0.0",
   "private": true,
-  "description": "Nosto Uotilan Nosto Palvelu – Nostopalvelu Uotilan selainpeli",
+  "description": "Nostot 24/7 – 247 Company Oy:n kurottajapeli selaimessa",
   "type": "module",
   "scripts": {
     "dev": "vite",

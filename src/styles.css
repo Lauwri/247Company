@@ -9,10 +9,10 @@
   src: url('../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-900-normal.woff2') format('woff2'); }
 
 :root {
-  --ink: #10151b;
-  --ink2: #1b232c;
-  --yellow: #f5c518;
-  --yellow-d: #b38d00;
+  --ink: #161616;
+  --ink2: #222324;
+  --yellow: #ffcc00;
+  --yellow-d: #c99a00;
   --white: #ffffff;
   --mute: #aab4bf;
   --red: #ff5a4f;
@@ -287,6 +287,13 @@ button { border: 0; cursor: pointer; color: inherit; }
 }
 .start.leaving { opacity: 0; pointer-events: none; }
 .start-inner { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.1); }
+.start-logo {
+  display: block;
+  width: calc(var(--u) * 6.4);
+  height: auto;
+  color: var(--yellow);
+  filter: drop-shadow(0 0.25em 0.5em rgba(0, 0, 0, 0.55));
+}
 .kicker {
   margin: 0;
   font-size: calc(var(--u) * 1.2);
@@ -464,6 +471,7 @@ button { border: 0; cursor: pointer; color: inherit; }
   .title { font-size: clamp(2.2rem, min(11vw, 21vh), 6rem); }
   .btn.big { font-size: calc(var(--u) * 2.4); padding: calc(var(--u) * 0.7) calc(var(--u) * 2.6); }
   .kicker { font-size: calc(var(--u) * 1); }
+  .start-logo { width: calc(var(--u) * 4); }
 }
 
 @media (prefers-reduced-motion: reduce) {

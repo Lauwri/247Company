@@ -70,7 +70,7 @@ export const CARGO: readonly CargoDef[] = [
   c('putki', 'Kaukolämpöputki', 5, 310, 46, 1300, 0.25, 0.35, 'plastic', 0.6),
   c('aggregaatti', 'Aggregaatti', 5, 136, 96, 1800, 0.4, 0.2, 'metal', 0.45),
   c('kaivonrengas', 'Kaivonrengas', 5, 124, 84, 1700, 0.5, 0.15, 'concrete', 0.5, { stackable: true }),
-  // Taso 6 – Chrome King
+  // Taso 6 – Yövuoro 24/7
   c('lehma', 'Jättilehmä', 6, 270, 196, 3000, 0.5, 0.6, 'plastic', 0.8, { quip: 'lehma' }),
   c('joulukuusi', 'Jättijoulukuusi', 6, 190, 320, 2200, 0.45, 0.55, 'wood', 0.95, { quip: 'kuusi' }),
   c('huvivene', 'Huvivene', 6, 330, 130, 5200, 0.45, 0.6, 'plastic', 0.85, { quip: 'vene' }),

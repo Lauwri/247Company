@@ -2,7 +2,7 @@ import { INK, box, line, text, type Ctx } from './draw';
 
 /**
  * Taustamainos (GreenCrate.fi), sopimuksen ajan. Näkyy vain työmaiden
- * aitabannereissa, ei koneissa eikä työmaakyltissä: Nostopalvelu Uotila
+ * aitabannereissa, ei koneissa eikä työmaakyltissä: 247 Company
  * pysyy pääosassa. Poisto sopimuksen päätyttyä: aseta SPONSOR = null.
  */
 export const SPONSOR: { name: string; tagline: string } | null = {

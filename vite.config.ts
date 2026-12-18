@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
 // base: './' tekee buildista siirrettävän: toimii juuressa ja alihakemistossa
-// (esim. nostouotila.fi/peli/) ilman uudelleenkäännöstä.
+// (esim. 247company.fi/peli/) ilman uudelleenkäännöstä.
 export default defineConfig({
   base: './',
   build: {

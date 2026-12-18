@@ -20,7 +20,7 @@ export interface StorageLike {
   setItem(key: string, value: string): void;
 }
 
-const KEY = 'nostouotila.peli.v1';
+const KEY = '247company.peli.v1';
 const EMPTY: Records = { bestScore: 0, bestStreak: 0, bestMachine: -1, rounds: 0 };
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? v : d);

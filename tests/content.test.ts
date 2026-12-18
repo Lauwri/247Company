@@ -44,7 +44,7 @@ describe('ympäristöt ja skenaariot', () => {
 
   it('skenaarioiden nimet toimeksiannon mukaan', () => {
     expect(SCENARIO_TITLES).toEqual([
-      'Viiden minuutin homma', 'Sauna väärinpäin', 'Perjantai 14:55', 'Pink Power', 'Halvin tarjous', 'Chrome King',
+      'Viiden minuutin homma', 'Sauna väärinpäin', 'Perjantai 14:55', 'Vihreä valo', 'Halvin tarjous', 'Yövuoro 24/7',
     ]);
   });
 });

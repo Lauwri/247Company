@@ -142,7 +142,7 @@ export class Sim {
 
   machineIndex = 0;
   envIndex = 0;
-  /** Chrome-vaiheen valaistusvariantti (0 = kultainen tunti, 1 = hämärä, 2 = yö). */
+  /** Viimeisen vaiheen (yövuoro) valaistusvariantti (0 = kultainen tunti, 1 = hämärä, 2 = yö). */
   lighting = 0;
   machineOffsetX = 0;
   wheelSpin = 0;
@@ -182,7 +182,7 @@ export class Sim {
   private previousBest = 0;
   private recordSaid = false;
   private timeLowSaid = false;
-  private pinkPraised = false;
+  private limePraised = false;
   private seenWeather = new Set<string>();
   private oneMorePending = false;
   private reachT = 0;
@@ -440,7 +440,7 @@ export class Sim {
     this.recentCargo = [];
     this.recordSaid = false;
     this.timeLowSaid = false;
-    this.pinkPraised = false;
+    this.limePraised = false;
     this.oneMorePending = false;
     this.bonusPending = null;
     this.bonusDone = false;
@@ -1591,9 +1591,9 @@ export class Sim {
     if (job.lastLiftGag) {
       this.oneMorePending = true;
     }
-    if (this.machineIndex === 3 && !this.pinkPraised) {
-      this.pinkPraised = true;
-      this.say('pinkPraise');
+    if (this.machineIndex === 3 && !this.limePraised) {
+      this.limePraised = true;
+      this.say('limePraise');
       return;
     }
     if (result.upgraded) return; // uuden koneen repliikki tulee vaihdon yhteydessä

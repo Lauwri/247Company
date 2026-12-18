@@ -1,11 +1,12 @@
 import { clamp } from './rng';
 
 /**
- * Kuusi konetta pelijärjestyksessä. Kaikki arvot ovat pelillisiä
- * ominaisuuksia kuvitteellisissa yksiköissä – eivät oikeiden koneiden
+ * Kuusi konetta pelijärjestyksessä: 247 Companyn neljä kurottajaa tehtaan väreissä,
+ * sitten Magni ja Merlo 247-teippauksessa (viimeinen jouluvaloin). Kaikki arvot ovat
+ * pelillisiä ominaisuuksia kuvitteellisissa yksiköissä – eivät oikeiden koneiden
  * teknisiä tietoja tai nostokykytaulukoita.
  */
-export type Paint = 'green' | 'pink' | 'pinkgreen' | 'chrome' | 'greengold';
+export type Paint = 'manitou' | 'red' | 'magni' | 'lime' | 'brand' | 'brandxmas' | 'chrome';
 
 export interface MachineDef {
   id: string;
@@ -36,43 +37,43 @@ const deg = (d: number): number => (d * Math.PI) / 180;
 
 export const MACHINES: readonly MachineDef[] = [
   {
-    id: 'p25', level: 1, name: 'Merlo P25.6', short: 'P25.6', paint: 'green',
-    identity: 'Kompakti, ketterä ja anteeksiantava',
+    id: 'mt1840', level: 1, name: 'Manitou 1840', short: 'MANITOU 1840', paint: 'manitou',
+    identity: 'Vakaa ja anteeksiantava työjuhta',
     chassisLen: 220, wheelR: 36, pivotH: 150, boomMin: 230, boomMax: 680,
     angMin: deg(-14), angMax: deg(66), ropeLen: 78, capNear: 2600, capFar: 1200,
-    angSpeed: 1.3, extSpeed: 520, sections: 3, roto: false, stabilizers: 0,
+    angSpeed: 1.3, extSpeed: 520, sections: 3, roto: false, stabilizers: 1,
   },
   {
-    id: 'pan4017', level: 2, name: 'Merlo Panoramic 40.17', short: 'PANORAMIC 40.17', paint: 'green',
-    identity: 'Pidempi ulottuma',
+    id: 'mrt2540', level: 2, name: 'Manitou MRT 2540', short: 'MANITOU MRT 2540', paint: 'red',
+    identity: 'Pyörivä ylävaunu, pidempi ulottuma',
     chassisLen: 290, wheelR: 44, pivotH: 182, boomMin: 290, boomMax: 820,
     angMin: deg(-13), angMax: deg(70), ropeLen: 86, capNear: 4200, capFar: 2000,
-    angSpeed: 1.15, extSpeed: 600, sections: 3, roto: false, stabilizers: 1,
+    angSpeed: 1.15, extSpeed: 600, sections: 3, roto: true, stabilizers: 2,
   },
   {
-    id: 'roto4017', level: 3, name: 'Merlo Roto 40.17', short: 'ROTO 40.17', paint: 'green',
-    identity: 'Joustavampi sijoittelu',
+    id: 'rth526', level: 3, name: 'Magni RTH 5.26', short: 'MAGNI RTH 5.26', paint: 'magni',
+    identity: 'Viisi tonnia nostokykyä',
     chassisLen: 300, wheelR: 44, pivotH: 206, boomMin: 290, boomMax: 880,
     angMin: deg(-13), angMax: deg(80), ropeLen: 90, capNear: 4600, capFar: 2300,
     angSpeed: 1.15, extSpeed: 640, sections: 4, roto: true, stabilizers: 2,
   },
   {
-    id: 'roto5026', level: 4, name: 'Merlo Roto 50.26', short: 'ROTO 50.26', paint: 'pink',
-    identity: 'Isot teollisuuskuormat',
+    id: 'roto4030', level: 4, name: 'Merlo Roto 40.30 MCSS', short: 'MERLO ROTO 40.30', paint: 'lime',
+    identity: 'Kolmenkymmenen metrin kurotus',
     chassisLen: 330, wheelR: 48, pivotH: 220, boomMin: 320, boomMax: 980,
     angMin: deg(-13), angMax: deg(80), ropeLen: 96, capNear: 7000, capFar: 3200,
     angSpeed: 1.05, extSpeed: 680, sections: 4, roto: true, stabilizers: 2,
   },
   {
-    id: 'roto5030', level: 5, name: 'Merlo Roto 50.30', short: 'ROTO 50.30', paint: 'pink',
-    identity: 'Vaativat tarkkuusnostot',
+    id: 'rth526-247', level: 5, name: 'Magni RTH 5.26 · 247', short: 'MAGNI RTH 5.26', paint: 'brand',
+    identity: '247-teippaus: vaativat tarkkuusnostot',
     chassisLen: 340, wheelR: 48, pivotH: 226, boomMin: 330, boomMax: 1060,
     angMin: deg(-13), angMax: deg(82), ropeLen: 100, capNear: 7600, capFar: 3600,
     angSpeed: 1.0, extSpeed: 720, sections: 4, roto: true, stabilizers: 2,
   },
   {
-    id: 'roto5035', level: 6, name: 'Merlo Roto 50.35', short: 'ROTO 50.35', paint: 'greengold',
-    identity: 'Firman uusin kone – kultaa ja jouluvalot',
+    id: 'roto4030-247', level: 6, name: 'Merlo Roto 40.30 · 247', short: 'MERLO ROTO 40.30', paint: 'brandxmas',
+    identity: 'Firman lippulaiva – keltamusta ja jouluvalot',
     chassisLen: 360, wheelR: 52, pivotH: 236, boomMin: 340, boomMax: 1150,
     angMin: deg(-13), angMax: deg(84), ropeLen: 104, capNear: 12000, capFar: 5200,
     angSpeed: 1.0, extSpeed: 760, sections: 5, roto: true, stabilizers: 2,

@@ -17,7 +17,7 @@ export const SPEAKER_NAMES: Record<Speaker, string> = {
 export type HumorEvent =
   | 'start' | 'firstSuccess' | 'perfect' | 'good' | 'nearMiss' | 'misplaced' | 'drop'
   | 'break' | 'breakGlass' | 'propDamage' | 'vanHit' | 'coffeeHit' | 'newMachine'
-  | 'machine2' | 'machine3' | 'machine4' | 'pinkPraise' | 'machine5' | 'machine6'
+  | 'machine2' | 'machine3' | 'machine4' | 'limePraise' | 'machine5' | 'machine6'
   | 'overload' | 'record' | 'timeLow' | 'wind' | 'rain' | 'snow' | 'combo' | 'combo5'
   | 'idle' | 'van' | 'customerMove' | 'lastLift' | 'oneMore' | 'slot' | 'roof' | 'stack'
   | 'clutter' | 'absurd' | 'lehma' | 'kuusi' | 'ankka' | 'vene' | 'sauna' | 'vessa'
@@ -120,33 +120,36 @@ export const LINES: Record<HumorEvent, readonly Line[]> = {
   newMachine: [
     L('tj', 'Nyt saatiin kunnon kone alle.'),
     L('raksa', 'Isompi kone, isommat nostot.'),
-    L('tj', 'Uotilalta tuli lisää puomia.'),
+    L('tj', '247:ltä tuli lisää puomia.'),
+    L('raksa', 'Tavoitettava, luotettava ja ahkera. Ihan kuin tää kone.'),
     L('raksa', 'Nyt ei lopu ulottuvuus kesken.'),
   ],
   machine2: [
     L('asiakas', 'Onpa pitkä puomi. Yltääkö se saareen asti?'),
-    L('tj', 'Panoramic paikalla. Nyt nähdään pidemmälle.'),
-  ],
-  machine3: [
-    L('tj', 'Roto pyörähti pihaan. Nyt kääntyy muukin kuin päät.'),
+    L('tj', 'Manitou pyörähti pihaan. Nyt kääntyy muukin kuin päät.'),
     L('raksa', 'Tukijalat maahan ja menoks.'),
   ],
-  machine4: [
-    L('raksa', 'Pinkki kone? Onks tää joku vitsi?'),
-    L('raksa', 'Kuka tän värin valitsi? Onks se varmasti työkone?'),
+  machine3: [
+    L('tj', 'Magni paikalla. Viis tonnia ei hetkauta.'),
+    L('raksa', 'Punainen kone. Menee kuulemma kovempaa.'),
   ],
-  pinkPraise: [
-    L('raksa', 'No perkele, sehän nostaa.'),
-    L('raksa', 'Otan sanani takas. Pinkki on uus musta.'),
+  machine4: [
+    L('raksa', 'Vihreä kone? Onks toi kurottaja vai kurkku?'),
+    L('raksa', 'Kolmekymmentä metriä puomia. Mihin sitä nyt tarvii?'),
+  ],
+  limePraise: [
+    L('raksa', 'No perkele, sehän yltää.'),
+    L('raksa', 'Otan sanani takas. Kurkku on uus musta.'),
   ],
   machine5: [
+    L('raksa', 'Keltamusta kone. Nyt näkee kauas, kuka täällä tekee.'),
     L('tj', 'Halvalla saatiin. Nyt pitäis saada valmiiks.'),
     L('tj', 'Tavarat on vähän missä sattuu. Halvin tarjous voitti.'),
   ],
   machine6: [
     L('tj', 'Nyt loppu köyhäily.'),
-    L('raksa', 'Uusin kone: kultakahvat ja jouluvalot. Nyt näyttää joululta!'),
-    L('tj', 'Firman uusin kone. Älä naarmuta kultauksia.'),
+    L('raksa', 'Firman lippulaiva: keltamusta ja jouluvalot. Nyt näyttää joululta!'),
+    L('tj', 'Töitä 24/7, jouluna myös. Älä naarmuta teippauksia.'),
   ],
   overload: [
     L('tj', 'Ylikuormavahti huutaa. Kuuntele sitä.'),
@@ -255,7 +258,7 @@ export const LINES: Record<HumorEvent, readonly Line[]> = {
   ],
   lastChance: [
     L('tj', 'Yks kypärä jäljellä. Nyt tarkkana.'),
-    L('raksa', 'Vielä yks moka, niin soitetaan Uotilalle.'),
+    L('raksa', 'Vielä yks moka, niin soitetaan 247 Companylle.'),
   ],
   swing: [
     L('raksa', 'Ei se oo keinu.'),
@@ -264,7 +267,7 @@ export const LINES: Record<HumorEvent, readonly Line[]> = {
   ],
   gameOver: [
     L('tj', 'Nyt olis ammattilaiselle töitä.'),
-    L('raksa', 'Tää oli tässä. Kuka soittaa Uotilalle?'),
+    L('raksa', 'Tää oli tässä. Kuka soittaa 247 Companylle?'),
   ],
   timeUp: [
     L('tj', 'Työaika loppu. Lapio maahan.'),
@@ -285,7 +288,7 @@ export const LINES: Record<HumorEvent, readonly Line[]> = {
   craneBreak: [
     L('tj', 'No nyt se meni. Puomi poikki.'),
     L('raksa', 'Kyllä se nousi... ja sitten se ei enää noussut.'),
-    L('tj', 'Soitetaanko vakuutusyhtiöön vai Uotilalle?'),
+    L('tj', 'Soitetaanko vakuutusyhtiöön vai 247 Companylle?'),
     L('naapuri', 'Minä kuvasin kaiken.'),
     L('asiakas', 'Laskutatteko tästäkin?'),
   ],
@@ -356,7 +359,7 @@ const COOLDOWN: Partial<Record<HumorEvent, number>> = {
 /** Tärkeät repliikit ohittavat yleisen hiljaisen hetken. */
 const PRIORITY: Partial<Record<HumorEvent, number>> = {
   santaStart: 4, santaHappy: 6, santaMiss: 4, workerHit: 3, droneHit: 3, workerDodge: 1, break: 3, breakGlass: 3, gameOver: 5, timeUp: 5, craneBreak: 6, tickle: 6, bonusStart: 4, bonusMiss: 4, craneLow: 4, craneStrain: 3, record: 4, newMachine: 3, machine2: 3,
-  machine3: 3, machine4: 3, machine5: 3, machine6: 3, pinkPraise: 4, oneMore: 4, lastLift: 3,
+  machine3: 3, machine4: 3, machine5: 3, machine6: 3, limePraise: 4, oneMore: 4, lastLift: 3,
   van: 3, customerMove: 3, vanHit: 3, coffeeHit: 3, lost: 3, lastChance: 4, perfect: 2,
   firstSuccess: 3, propDamage: 2, combo5: 3,
 };

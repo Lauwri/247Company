@@ -1,14 +1,16 @@
-# Nosto Uotilan Nosto Palvelu
+# Nostot 24/7
 
 *Ei se paina kuin pari tonnia.*
 
-A browser advertising game for [Nostopalvelu Uotila Oy](https://www.nostouotila.fi/). The player drags cargo
-with a telehandler, places it in the marked zone and works up from a green Merlo P25.6 to the newest Roto 50.35, green with gold trim and Christmas lights.
+A browser advertising game for [247 Company Oy](https://247company.fi/), a multi-industry company in Kangasala,
+Pirkanmaa. The player drags cargo with a telehandler, places it in the marked zone and works through 247 Company's
+telehandler fleet: Manitou 1840, Manitou MRT 2540, Magni RTH 5.26 and Merlo Roto 40.30 MCSS in their factory colours,
+then the Magni and the Merlo again in yellow-black 247 livery, the last one with Christmas lights.
 The game is in Finnish, runs entirely in the browser and needs no backend.
 
-| Start | Gameplay | Chrome stage | Results |
+| Start | Gameplay | Flagship stage | Results |
 | --- | --- | --- | --- |
-| ![Start screen](docs/screenshots/start.jpg) | ![Gameplay](docs/screenshots/gameplay.jpg) | ![Newest machine](docs/screenshots/chrome.jpg) | ![Results](docs/screenshots/results.jpg) |
+| ![Start screen](docs/screenshots/start.jpg) | ![Gameplay](docs/screenshots/gameplay.jpg) | ![Flagship machine](docs/screenshots/flagship.jpg) | ![Results](docs/screenshots/results.jpg) |
 
 ## Quick start
 
@@ -36,7 +38,7 @@ subdirectory without rebuilding.
 
 1. Run `npm run build`.
 2. Copy the contents of `dist/` to the web server, for example into `/peli/` so the game lives at
-   `https://www.nostouotila.fi/peli/`.
+   `https://247company.fi/peli/`.
 
 There is nothing else to configure: no server code, no environment variables, no external requests. Fonts are
 bundled, graphics are drawn on a canvas and sounds are synthesized in the browser. Serve the files with normal
@@ -55,14 +57,15 @@ node scripts/serve-dist.mjs   # http://127.0.0.1:4173/peli/
   reach, speed and inertia, and the cargo swings on its slings.
 - **Three screens.** Start (title, best score, `PELAA`), gameplay (score, time, lift number, three mistake
   indicators, machine name, pause, sound, dialogue) and results (score, lifts, highest machine, evaluation,
-  `Call a Pro? nostouotila.fi` (links to https://www.nostouotila.fi/), `Play again`).
+  `Call a Pro? 247company.fi` (links to https://247company.fi/palvelu/kurottajapalvelut/), `Play again`).
 - **Round.** Starts with 1 minute. Each successful lift adds time, and each failure takes time away: a
   small bump costs 2 s, a spectacular crash (a heavy load flung far or smashed into a wall at speed) up to 15 s. A round ends when time runs out, after three
   serious mistakes (cargo destroyed or lost), or at the 15-minute cap. Cargo that lands outside the zone can be
   picked up again.
-- **Machines.** Every fourth successful lift upgrades the machine: Merlo P25.6, Panoramic 40.17, Roto 40.17
-  (green), Roto 50.26 (pink), Roto 50.30 (pink), Roto 50.35 (green with gold trim and Christmas lights). Each machine has its own
-  environment, cargo set, wind and precision requirements.
+- **Machines.** Every fourth successful lift upgrades the machine: Manitou 1840 (orange), Manitou MRT 2540 (red),
+  Magni RTH 5.26 (red), Merlo Roto 40.30 MCSS (lime green), Magni RTH 5.26 in 247 livery (yellow body, black boom)
+  and Merlo Roto 40.30 in 247 livery with Christmas lights. These are the telehandlers 247 Company lists on its
+  website. Each machine has its own environment, cargo set, wind and precision requirements.
 - **Breakable equipment.** Driving too fast with a load, letting it swing wildly or dragging it against an
   obstacle strains the boom. A health bar above the machine shows its condition and flashes red under strain, the boom groans and glows red as a
   warning, and when it reaches zero the boom snaps and the round ends with a "Kone hajosi" results screen. Each
@@ -82,7 +85,7 @@ node scripts/serve-dist.mjs   # http://127.0.0.1:4173/peli/
 - **Scoring.** 100 € per lift, +50 € for a perfect placement, up to +200 € for difficulty, multiplied by a combo
   of up to 5×. Breaking scenery costs at least 100 €.
 - **Records.** Best score, longest streak, highest machine and the mute setting are stored in LocalStorage under
-  the key `nostouotila.peli.v1`.
+  the key `247company.peli.v1`.
 
 The physics is a game simplification. It is not operating guidance for real lifting work.
 
@@ -135,7 +138,7 @@ Playwright is not a dependency of this project. The script uses a Playwright ins
 Add `?debug` to the URL to expose `window.__game` in the console:
 
 ```js
-__game.jump(5)         // jump to the newest machine (Roto 50.35)
+__game.jump(5)         // jump to the last machine (Merlo Roto 40.30 in 247 livery)
 __game.sim.debugStartBonus()  // start the sweater bonus level now
 __game.autoplay(true)  // let the autopilot play
 __game.sim             // simulation state
@@ -144,7 +147,7 @@ __game.sim             // simulation state
 ## Online version
 
 `.github/workflows/pages.yml` builds the game on every push to `main` or the development branch and publishes
-`dist/` to the `gh-pages` branch. GitHub Pages serves it at https://lauwri.github.io/nostouotila/ once
+`dist/` to the `gh-pages` branch. GitHub Pages serves it at https://lauwri.github.io/247Company/ once
 Settings → Pages is set to deploy from the `gh-pages` branch, root folder.
 
 ## Tuning
@@ -158,12 +161,14 @@ Settings → Pages is set to deploy from the `gh-pages` branch, root folder.
 
 ## Assets and licences
 
-- All graphics are drawn in code. The company name appears as plain text; the game contains no company logo.
-- The Merlo model names are used as machine labels. The machine artwork is original and stylized.
+- All graphics are drawn in code. The 247 Company logo (`src/render/logoPaths.ts`) is a vector trace of the logo
+  image on 247company.fi; it is drawn on the start screen, the site sign, the fence banners and the machines.
+- The Manitou, Magni and Merlo model names are used as machine labels, matching 247 Company's fleet. The machine
+  artwork is original and stylized, not an exact likeness of those models.
 - Font: [Barlow Condensed](https://github.com/jpt/barlow), SIL Open Font License 1.1, bundled from
   `@fontsource/barlow-condensed`. The licence text ships with the build at `licenses/Barlow-Condensed-OFL.txt`.
 - Physics: [Matter.js](https://brm.io/matter-js/), MIT licence.
 
 ## Sponsor ad (temporary)
 
-The fence banners on the work sites carry a background GreenCrate.fi ad ("It could be your logo.") for the length of the contract. The machines and the site sign keep the Nostopalvelu Uotila logo. To remove the ad, set `SPONSOR = null` in `src/render/sponsor.ts`; the banners then show NOSTOPALVELU UOTILA again.
+The fence banners on the work sites carry a background GreenCrate.fi ad ("It could be your logo.") for the length of the contract. The machines and the site sign keep the 247 Company logo. To remove the ad, set `SPONSOR = null` in `src/render/sponsor.ts`; the banners then show the 247 COMPANY banner instead.

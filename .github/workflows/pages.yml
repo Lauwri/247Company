@@ -3,7 +3,7 @@ name: Julkaise GitHub Pages
 
 on:
   push:
-    branches: [main, claude/project-thread-jvtg12]
+    branches: [main, claude/project-thread-1mgz8n]
   workflow_dispatch:
 
 permissions:

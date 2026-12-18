@@ -7,6 +7,7 @@ import { cargoMood, debrisColors, drawCargo } from './cargoArt';
 import { FONT, INK, box, circle, glow, groundShadow, line, poly, text, type Ctx } from './draw';
 import { ENVS, type EnvFrame } from './env';
 import { Fx, WeatherFx } from './fx';
+import { BRAND_DARK, BRAND_YELLOW, drawBrandLogo } from './brand';
 import { drawMachine, exhaustPoint, type MachinePose } from './machine';
 import { drawDrone, drawStatic, drawWalker, drawZone, staticDebris } from './scenery';
 
@@ -512,11 +513,10 @@ export class Renderer {
     const x = -196;
     line(ctx, x - 62, 0, x - 62, -150, '#5c3f1d', 9);
     line(ctx, x + 62, 0, x + 62, -150, '#5c3f1d', 9);
-    box(ctx, x - 92, -196, 184, 96, 5, '#10151b', INK, 3);
-    box(ctx, x - 86, -190, 172, 84, 3, null, '#f5c518', 2);
-    text(ctx, 'NOSTOPALVELU', x, -168, 21, '#ffffff', 'center', 900);
-    text(ctx, 'UOTILA', x, -143, 31, '#f5c518', 'center', 900);
-    text(ctx, 'nostouotila.fi', x, -119, 15, '#c5ced6', 'center', 700);
+    // 247 Companyn logo keltaisena mustalla taululla; palkin kirjaimet näkyvät taulun värisinä.
+    box(ctx, x - 92, -246, 184, 146, 5, BRAND_DARK, INK, 3);
+    box(ctx, x - 86, -240, 172, 134, 3, null, BRAND_YELLOW, 2);
+    drawBrandLogo(ctx, x - 62, -232, 124, BRAND_YELLOW);
   }
 
   private drawMachineLayer(ctx: Ctx, m: (typeof MACHINES)[number], dark: number, dt: number): void {

@@ -50,11 +50,11 @@ describe('paikalliset ennätykset', () => {
     expect(none.records.bestScore).toBe(500);
 
     const broken = new MemStorage();
-    broken.setItem('nostouotila.peli.v1', '{ei json');
+    broken.setItem('247company.peli.v1', '{ei json');
     expect(new Store(broken).records.bestScore).toBe(0);
 
     const junk = new MemStorage();
-    junk.setItem('nostouotila.peli.v1', JSON.stringify({ records: { bestScore: 'paljon', bestMachine: 99, bestStreak: -4 }, settings: { muted: 'joo' } }));
+    junk.setItem('247company.peli.v1', JSON.stringify({ records: { bestScore: 'paljon', bestMachine: 99, bestStreak: -4 }, settings: { muted: 'joo' } }));
     const j = new Store(junk);
     expect(j.records).toEqual({ bestScore: 0, bestStreak: 0, bestMachine: 5, rounds: 0 });
     expect(j.settings.muted).toBe(false);

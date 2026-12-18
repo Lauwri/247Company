@@ -1,9 +1,10 @@
 import { frontX, type MachineDef, type Paint } from '../game/machines';
+import { BRAND_DARK, BRAND_YELLOW, drawBrandMark, drawLogo } from './brand';
 import { FONT, INK, box, circle, fillStroke, glow, hgrad, line, poly, rr, shade, text, vgrad, type Ctx } from './draw';
 
 /**
- * Kuuden koneen vektoripiirros. Koneet ovat pelin omaa kuvitusta, eivät
- * tarkkoja jäljennöksiä oikeista malleista. Puomi, sylinterit, pyörät ja
+ * Kuuden koneen vektoripiirros. Koneet ovat pelin omaa kuvitusta 247 Companyn
+ * kaluston väreissä, eivät tarkkoja jäljennöksiä oikeista malleista. Puomi, sylinterit, pyörät ja
  * tukijalat piirretään ja animoidaan osina.
  */
 export interface MachinePose {
@@ -31,24 +32,29 @@ interface Pal {
   line: string;
 }
 
-const GREEN: Pal = { main: '#1fa24f', dark: '#0f6b33', light: '#5fd68a', line: '#0b2b17' };
-const PINK: Pal = { main: '#ff4da6', dark: '#c21671', light: '#ff9fd0', line: '#4a0b2b' };
+/** Manitou 1840: oranssinpunainen runko ja puomi. */
+const ORANGE: Pal = { main: '#e5531f', dark: '#a5360e', light: '#ff8c5a', line: '#3a1405' };
+/** Manitou 1840:n vaalea ohjaamo. */
+const CABGREY: Pal = { main: '#d6dade', dark: '#949ba2', light: '#ffffff', line: '#2b2f33' };
+/** Manitou MRT 2540: punainen. */
+const RED: Pal = { main: '#d62b22', dark: '#931610', light: '#ff6d5f', line: '#3d0906' };
+/** Magni RTH 5.26: syvä punainen. */
+const CRIMSON: Pal = { main: '#c4161c', dark: '#7f0b0f', light: '#f2525a', line: '#330406' };
+/** Merlo Roto 40.30 MCSS: limenvihreä. */
+const LIME: Pal = { main: '#6cbf2c', dark: '#3f7f14', light: '#a9e86c', line: '#1c3608' };
+/** 247 Companyn teippaus: keltainen runko, musta puomi. */
+const YELLOW: Pal = { main: BRAND_YELLOW, dark: '#c99700', light: '#ffe773', line: '#2a2100' };
+const BLACK: Pal = { main: '#2a2a2a', dark: '#0e0e0e', light: '#5a5a5a', line: '#000000' };
 const CHROME: Pal = { main: '#c9d4de', dark: '#56616e', light: '#ffffff', line: '#1a2028' };
 const STEEL = '#2b323b';
 const GOLD = '#f2c230';
 const GOLD_D = '#a87a12';
-/** Uusimman koneen (50.35) kultaiset kahvat, koristeet ja jouluvalot. Asetetaan drawMachinessa. */
+/** 247-teippaus (kaksi viimeistä tasoa). Asetetaan drawMachinessa. */
+let branded = false;
+/** Viimeisen koneen kultaiset vanteet, mustat koristeraidat ja jouluvalot. */
 let golden = false;
 
-/** Nostopalvelu Uotilan logo: musta kilpi, keltainen reunus, NOSTOPALVELU / UOTILA / nostouotila.fi. */
-export function drawLogo(ctx: Ctx, cx: number, cy: number, w: number): void {
-  const k = w / 100;
-  const h = 44 * k;
-  box(ctx, cx - w / 2, cy - h / 2, w, h, 6 * k, '#10151b', '#f5c518', 2.4 * k);
-  text(ctx, 'NOSTOPALVELU', cx, cy - 11 * k, 11.5 * k, '#ffffff', 'center', 900);
-  text(ctx, 'UOTILA', cx, cy + 5 * k, 19 * k, '#f5c518', 'center', 900);
-  text(ctx, 'nostouotila.fi', cx, cy + 17.5 * k, 8 * k, '#c5ced6', 'center', 700);
-}
+export { drawLogo };
 
 /** Jouluvalosarja pisteestä a pisteeseen: johto roikkuu hieman ja lamput tuikkivat. */
 function xmasLights(ctx: Ctx, ax: number, ay: number, bx: number, by: number, t: number, gap = 22): void {
@@ -86,11 +92,13 @@ function xmasLights(ctx: Ctx, ax: number, ay: number, bx: number, by: number, t:
 
 function palettes(p: Paint): { lower: Pal; upper: Pal; boom: Pal; chrome: boolean } {
   switch (p) {
-    case 'green': return { lower: GREEN, upper: GREEN, boom: GREEN, chrome: false };
-    case 'pink': return { lower: PINK, upper: PINK, boom: PINK, chrome: false };
-    case 'pinkgreen': return { lower: GREEN, upper: PINK, boom: PINK, chrome: false };
+    case 'manitou': return { lower: ORANGE, upper: CABGREY, boom: ORANGE, chrome: false };
+    case 'red': return { lower: RED, upper: RED, boom: RED, chrome: false };
+    case 'magni': return { lower: CRIMSON, upper: CRIMSON, boom: CRIMSON, chrome: false };
+    case 'lime': return { lower: LIME, upper: LIME, boom: LIME, chrome: false };
+    case 'brand': return { lower: YELLOW, upper: YELLOW, boom: BLACK, chrome: false };
+    case 'brandxmas': return { lower: YELLOW, upper: YELLOW, boom: BLACK, chrome: false };
     case 'chrome': return { lower: CHROME, upper: CHROME, boom: CHROME, chrome: true };
-    case 'greengold': return { lower: GREEN, upper: GREEN, boom: GREEN, chrome: false };
   }
 }
 
@@ -226,7 +234,7 @@ function drawBoom(ctx: Ctx, m: MachineDef, pose: MachinePose, pal: Pal, chrome: 
     paintBody(ctx, p, chrome, -th / 2, th / 2, pose.t + i, s, e);
     // Liukupalat ja kaulus jatkeen päässä
     box(ctx, e - 9, -th / 2 - 2, 9, th + 4, 2, '#252b33', pal.line, 2);
-    line(ctx, s + 8, -th / 2 + 4, e - 14, -th / 2 + 4, golden ? GOLD : 'rgba(255,255,255,0.28)', golden ? 2.5 : 2);
+    line(ctx, s + 8, -th / 2 + 4, e - 14, -th / 2 + 4, branded ? BRAND_YELLOW : 'rgba(255,255,255,0.28)', branded ? 2.5 : 2);
     if (golden) xmasLights(ctx, s + 6, -th / 2 - 2, e - 14, -th / 2 - 2, pose.t + i * 1.3);
     line(ctx, s + 8, th / 2 - 4, e - 14, th / 2 - 4, 'rgba(0,0,0,0.22)', 2);
     ctx.restore();
@@ -244,24 +252,22 @@ function drawBoom(ctx: Ctx, m: MachineDef, pose: MachinePose, pal: Pal, chrome: 
   ctx.beginPath();
   ctx.rect(-10, -T0 / 2, base - 4, T0);
   ctx.clip();
-  const deco = chrome ? '#10151b' : golden ? GOLD : '#ffffff';
-  // Yritysnimi jatkeen ulkopäähän. Alkuosa häivytetään, kun puomi on matalalla ohjaamon takana,
-  // jottei teksti katkea kesken sanan.
-  const big = T0 * 0.56;
+  const deco = chrome ? '#10151b' : branded ? BRAND_YELLOW : '#ffffff';
+  // Yritysnimi jatkeen ulkopäähän: 247-merkki ja iso 247. Matalalla ohjaamo peittää puomin
+  // alkupään, joten tärkein (247) on oikealla. Konemalli häivytetään esiin vasta, kun puomi
+  // nousee ohjaamon takaa, jottei teksti katkea kesken sanan.
+  const big = T0 * 0.62;
   ctx.font = `900 ${big}px ${FONT}`;
-  const wU = ctx.measureText('UOTILA').width;
-  text(ctx, 'UOTILA', base - 20, 1, big, deco, 'right', 900);
+  const wU = ctx.measureText('247').width;
+  text(ctx, '247', base - 20, 1, big, deco, 'right', 900);
+  const markH = T0 * 0.62;
+  const markX = base - 20 - wU - markH * 0.85;
+  drawBrandMark(ctx, markX, 0, markH, deco);
   const rise = Math.max(0, Math.min(1, (pose.ang - 0.2) / 0.16));
-  if (rise > 0) {
-    ctx.globalAlpha = rise;
-    text(ctx, 'NOSTOPALVELU', base - 20 - wU - big * 0.3, 1, big * 0.8, deco, 'right', 800);
-    ctx.font = `800 ${big * 0.8}px ${FONT}`;
-    const wN = ctx.measureText('NOSTOPALVELU').width;
-    const left = base - 20 - wU - big * 0.3 - wN - 18;
-    if (left > tx + 50) {
-      ctx.globalAlpha = rise * 0.8;
-      text(ctx, m.short, left, 1, T0 * 0.34, deco, 'right', 800);
-    }
+  const left = markX - markH * 0.95;
+  if (rise > 0 && left > tx + 50) {
+    ctx.globalAlpha = rise * 0.85;
+    text(ctx, m.short, left, 1, T0 * 0.36, deco, 'right', 800);
   }
   ctx.restore();
   // Puomin pää: nostopää ja koukun kiinnitys
@@ -341,17 +347,21 @@ function cab(ctx: Ctx, x: number, yBottom: number, w: number, h: number, pal: Pa
   ctx.restore();
   // Ovenpieli ja kahva
   line(ctx, x + w * 0.62, top + 6, x + w * 0.62, yBottom - 4, pal.line, 2);
-  line(ctx, x + w * 0.67, top + h * 0.66, x + w * 0.8, top + h * 0.66, golden ? GOLD : '#1c2026', 3);
-  if (golden) {
-    // Kultainen tartuntakaide oven vieressä ja kultaraita
-    line(ctx, x + w * 0.97, top + h * 0.6, x + w * 0.97, yBottom - 6, GOLD_D, 5);
-    line(ctx, x + w * 0.97, top + h * 0.6, x + w * 0.97, yBottom - 6, GOLD, 3);
-    line(ctx, x + 4, top + h * 0.6, x + w - 4, top + h * 0.6, GOLD, 2.5);
+  line(ctx, x + w * 0.67, top + h * 0.66, x + w * 0.8, top + h * 0.66, '#1c2026', 3);
+  if (branded) {
+    // Musta tartuntakaide oven vieressä ja musta raita
+    line(ctx, x + w * 0.97, top + h * 0.6, x + w * 0.97, yBottom - 6, '#000000', 5);
+    line(ctx, x + w * 0.97, top + h * 0.6, x + w * 0.97, yBottom - 6, BRAND_DARK, 3);
+    line(ctx, x + 4, top + h * 0.6, x + w - 4, top + h * 0.6, BRAND_DARK, 2.5);
   }
-  // Oviteksti
   // Logo ovessa
   if (m.roto) drawLogo(ctx, x + w * 0.34, top + h * 0.83, Math.min(w * 0.52, 66));
-  else if (h > 80) text(ctx, 'UOTILA', x + w * 0.36, top + h * 0.76, Math.min(15, w * 0.15), golden ? GOLD : '#ffffff', 'center', 900);
+  else if (h > 80) {
+    // Pieni 247-tarra vaaleassa ovessa
+    const s = Math.min(26, w * 0.24);
+    box(ctx, x + w * 0.36 - s * 0.75, top + h * 0.76 - s * 0.55, s * 1.5, s * 1.1, 3, '#ffffff', pal.line, 1.2);
+    drawBrandMark(ctx, x + w * 0.36, top + h * 0.76, s * 0.75, BRAND_DARK);
+  }
   // Peili
   line(ctx, x + w * 0.98, top + h * 0.3, x + w + 12, top + h * 0.22, '#1c2026', 2.5);
   box(ctx, x + w + 9, top + h * 0.1, 6, 15, 2, '#252b33', pal.line, 1.5);
@@ -377,7 +387,8 @@ function cab(ctx: Ctx, x: number, yBottom: number, w: number, h: number, pal: Pa
 
 export function drawMachine(ctx: Ctx, m: MachineDef, pose: MachinePose): void {
   const { lower, upper, boom, chrome } = palettes(m.paint);
-  golden = m.paint === 'greengold';
+  branded = m.paint === 'brand' || m.paint === 'brandxmas';
+  golden = m.paint === 'brandxmas';
   const R = m.wheelR;
   const rear = -40;
   const front = frontX(m);
@@ -412,9 +423,9 @@ export function drawMachine(ctx: Ctx, m: MachineDef, pose: MachinePose): void {
     paintBody(ctx, lower, chrome, -deck, -R * 0.5, t, rear, front);
     box(ctx, rear + 16, -deck + 12, len - 32, 9, 3, 'rgba(0,0,0,0.28)', null);
     drawLogo(ctx, rear + len * 0.5, -deck + 32, Math.min(118, len * 0.34));
-    if (golden) {
-      line(ctx, rear + 12, -deck + 8, front - 12, -deck + 8, GOLD, 3);
-      line(ctx, rear + 12, -R * 0.72, front - 12, -R * 0.72, GOLD, 3);
+    if (branded) {
+      line(ctx, rear + 12, -deck + 8, front - 12, -deck + 8, BRAND_DARK, 3);
+      line(ctx, rear + 12, -R * 0.72, front - 12, -R * 0.72, BRAND_DARK, 3);
     }
     // Kääntökehä
     const ringX = rear + len * 0.48;
@@ -439,15 +450,11 @@ export function drawMachine(ctx: Ctx, m: MachineDef, pose: MachinePose): void {
     const cw = Math.min(124, len * 0.36);
     const ch = m.pivotH - deck + 44;
     cab(ctx, ringX - 6 + sway, uy1 - 2, cw, ch, upper, chrome, pose, m);
+    if (branded) line(ctx, rear - 22, uy1 - 6, ringX - 8, uy1 - 6, BRAND_DARK, 3);
     if (golden) {
-      // Kultaiset koristeraidat ja jouluvalot ylävaunun reunassa
-      line(ctx, rear - 22, uy1 - 6, ringX - 8, uy1 - 6, GOLD, 3);
+      // Jouluvalot ylävaunun reunassa ja ohjaamon katolla
       xmasLights(ctx, rear - 10, uy0 + 2, 34, uy0 + 2, t + 4, 18);
       xmasLights(ctx, ringX + sway, uy1 - 2 - ch - 6, ringX - 6 + sway + cw, uy1 - 2 - ch - 6, t + 7, 18);
-    }
-    if (m.paint === 'pinkgreen') {
-      // Kaksivärimallin vihreä tehosteraita
-      box(ctx, rear - 10, uy1 - 14, ringX + 60 - rear, 8, 3, GREEN.main, upper.line, 1.5);
     }
   } else {
     // Runko yhtenä kappaleena: matala keula, takana puomin kehto
@@ -459,7 +466,7 @@ export function drawMachine(ctx: Ctx, m: MachineDef, pose: MachinePose): void {
     paintBody(ctx, lower, chrome, ty, -R * 0.5, t, rear, front);
     // Konepellin säleikkö ja huoltoluukku
     for (let i = 0; i < 5; i++) line(ctx, front - 78, -deck + 6 + i * 6, front - 34, -deck + 6 + i * 6, 'rgba(0,0,0,0.3)', 2.5);
-    text(ctx, 'nostouotila.fi', rear + len * 0.48, -R * 0.86, 12, 'rgba(255,255,255,0.92)', 'center', 800);
+    text(ctx, '247company.fi', rear + len * 0.48, -R * 0.86, 12, 'rgba(255,255,255,0.92)', 'center', 800);
     // Logo puomin kehdon kylkeen ohjaamon taakse
     const cabX = wxR + R * 0.55;
     drawLogo(ctx, (rear + cabX) / 2 - 2, (ty - deck) / 2 + 4, Math.min(78, cabX - rear - 10));
@@ -494,7 +501,7 @@ export function drawMachine(ctx: Ctx, m: MachineDef, pose: MachinePose): void {
   wheel(ctx, wxR, R, pose.wheelSpin, lower, chrome, false, t);
   wheel(ctx, wxF, R, pose.wheelSpin, lower, chrome, false, t);
   // Askelma
-  box(ctx, (wxR + wxF) / 2 - 22, -R * 0.62, 44, 6, 2, golden ? GOLD : '#252b33', lower.line, 1.5);
+  box(ctx, (wxR + wxF) / 2 - 22, -R * 0.62, 44, 6, 2, '#252b33', lower.line, 1.5);
 
   if (chrome) {
     const tw = (k: number): number => Math.max(0, Math.sin(t * 2.2 + k * 1.7));

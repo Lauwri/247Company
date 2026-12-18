@@ -81,7 +81,7 @@ describe('pelisimulaatio', () => {
     expect(sim.round.mistakes).toBe(0);
     expect(sim.round.score).toBeGreaterThanOrEqual(100 + 150 + 200);
     expect(sim.machineIndex).toBe(1);
-    expect(sim.machine.name).toBe('Merlo Panoramic 40.17');
+    expect(sim.machine.name).toBe('Manitou MRT 2540');
     const order = events.filter((e) => e.type.startsWith('upgrade')).map((e) => e.type);
     expect(order).toEqual(['upgradeStart', 'upgradeSwap', 'upgradeEnd']);
     expect(TRANSITION_TIME).toBeLessThanOrEqual(2);

@@ -168,9 +168,9 @@ describe('kierroksen tila', () => {
 describe('koneiden eteneminen', () => {
   it('kuusi konetta oikeassa järjestyksessä ja väreissä', () => {
     expect(MACHINES.map((m) => m.name)).toEqual([
-      'Merlo P25.6', 'Merlo Panoramic 40.17', 'Merlo Roto 40.17', 'Merlo Roto 50.26', 'Merlo Roto 50.30', 'Merlo Roto 50.35',
+      'Manitou 1840', 'Manitou MRT 2540', 'Magni RTH 5.26', 'Merlo Roto 40.30 MCSS', 'Magni RTH 5.26 · 247', 'Merlo Roto 40.30 · 247',
     ]);
-    expect(MACHINES.map((m) => m.paint)).toEqual(['green', 'green', 'green', 'pink', 'pink', 'greengold']);
+    expect(MACHINES.map((m) => m.paint)).toEqual(['manitou', 'red', 'magni', 'lime', 'brand', 'brandxmas']);
   });
 
   it('kone vaihtuu joka neljännen onnistuneen noston jälkeen ja kromi jää käyttöön', () => {
@@ -181,7 +181,7 @@ describe('koneiden eteneminen', () => {
     const upgrades: number[] = [];
     for (let i = 1; i <= 24; i++) if (r.success(0.5, 1, false).upgraded) upgrades.push(i);
     expect(upgrades).toEqual([4, 8, 12, 16, 20]);
-    expect(r.machine.name).toBe('Merlo Roto 50.35');
+    expect(r.machine.name).toBe('Merlo Roto 40.30 · 247');
   });
 
   it('koneet kasvavat: ulottuma ja nostokyky paranevat tasolta toiselle', () => {

@@ -77,7 +77,7 @@ export interface Job {
 export const ENV_COUNT = 6;
 export const SCENARIO_TITLES = [
   'Viiden minuutin homma', 'Sauna väärinpäin', 'Perjantai 14:55',
-  'Pink Power', 'Halvin tarjous', 'Chrome King',
+  'Vihreä valo', 'Halvin tarjous', 'Yövuoro 24/7',
 ] as const;
 
 const SLACK = [56, 46, 38, 32, 27, 24];

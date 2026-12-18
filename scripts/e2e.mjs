@@ -172,7 +172,11 @@ for (const vp of VIEWPORTS) {
 
   // --- Aloitusruutu
   const title = (await page.locator('h1.title').innerText()).replace(/\s+/g, ' ').trim();
-  check(vp.name, 'otsikko on "Nosto Uotilan Nosto Palvelu"', title.toLowerCase() === 'nosto uotilan nosto palvelu', title);
+  check(vp.name, 'otsikko on "Nostot 24/7"', title.toLowerCase() === 'nostot 24/7', title);
+  check(vp.name, '247 Companyn logo näkyy aloitusruudussa', await page.locator('.start-logo').evaluate((e) => {
+    const r = e.getBoundingClientRect();
+    return r.width >= 30 && r.top >= 0 && r.bottom <= innerHeight;
+  }));
   check(vp.name, 'iskulause näkyy', (await page.locator('.slogan').innerText()).trim() === 'Ei se paina kuin pari tonnia.');
   check(vp.name, 'PELAA-painike näkyy kokonaan', await page.locator('#playBtn').evaluate((b) => {
     const r = b.getBoundingClientRect();
@@ -200,7 +204,7 @@ for (const vp of VIEWPORTS) {
     const vis = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.right <= innerWidth && r.left >= 0; };
     return ['score', 'time', 'liftNo', 'machineName', 'mistakes', 'pauseBtn', 'soundBtn'].every(vis)
       && document.getElementById('liftNo').textContent === 'Nosto 1'
-      && document.getElementById('machineName').textContent === 'Merlo P25.6';
+      && document.getElementById('machineName').textContent === 'Manitou 1840';
   }));
   await page.waitForTimeout(900);
   await shot('2-play');
@@ -308,14 +312,14 @@ for (const vp of VIEWPORTS) {
       hudHidden: getComputedStyle(q('#hud')).opacity === '0',
     };
   });
-  check(vp.name, 'tulosruutu: "Call a Pro?" vie sivulle nostouotila.fi', res.call === 'Call a Pro? nostouotila.fi' && res.callHref === 'https://www.nostouotila.fi/', `${res.call} → ${res.callHref}`);
+  check(vp.name, 'tulosruutu: "Call a Pro?" vie 247 Companyn kurottajapalveluihin', res.call === 'Call a Pro? 247company.fi' && res.callHref === 'https://247company.fi/palvelu/kurottajapalvelut/', `${res.call} → ${res.callHref}`);
   check(vp.name, 'tulosruutu: "Play again" ja tasan kaksi pääpainiketta', res.again === 'Play again' && res.primaries === 2);
-  check(vp.name, 'tulosruutu: linkki nostouotila.fi', res.link === 'https://www.nostouotila.fi/' && res.linkText === 'nostouotila.fi');
+  check(vp.name, 'tulosruutu: linkki 247company.fi', res.link === 'https://247company.fi/' && res.linkText === '247company.fi');
   check(vp.name, 'tulosruutu: alateksti', res.foot === 'Oikeissa nostoissa kannattaa luottaa ammattilaiseen.');
-  check(vp.name, 'tulosruutu: pisteet, nostot, kone, arvio, brändi', res.score.endsWith('€') && Number(res.lifts) >= 2 && res.machine.startsWith('Merlo') && res.evalText.length > 8 && /uotila/i.test(res.brand), JSON.stringify([res.score, res.lifts, res.machine, res.evalText]));
+  check(vp.name, 'tulosruutu: pisteet, nostot, kone, arvio, brändi', res.score.endsWith('€') && Number(res.lifts) >= 2 && res.machine.startsWith('Manitou') && res.evalText.length > 8 && /247 company/i.test(res.brand), JSON.stringify([res.score, res.lifts, res.machine, res.evalText]));
   check(vp.name, 'tulosruutu mahtuu ruutuun', res.fits);
   check(vp.name, 'ennätys tallentuu (LocalStorage)', await page.evaluate((s) => {
-    const raw = JSON.parse(localStorage.getItem('nostouotila.peli.v1') ?? '{}');
+    const raw = JSON.parse(localStorage.getItem('247company.peli.v1') ?? '{}');
     return raw.records && raw.records.bestScore === s && raw.records.rounds === 1;
   }, scoreBefore));
   check(vp.name, 'uusi ennätys ilmoitetaan', scoreBefore > 0 ? await page.locator('#resRecord').isVisible() : true);
@@ -360,7 +364,7 @@ for (const vp of VIEWPORTS) {
       reason: document.getElementById('resReason').innerText.trim(),
       call: document.getElementById('callBtn').innerText.trim(),
     }));
-    check(vp.name, 'tulosruutu kertoo koneen hajonneen', /kone hajosi/i.test(wr.banner || '') && /kone hajosi/i.test(wr.reason) && wr.call === 'Call a Pro? nostouotila.fi', JSON.stringify(wr));
+    check(vp.name, 'tulosruutu kertoo koneen hajonneen', /kone hajosi/i.test(wr.banner || '') && /kone hajosi/i.test(wr.reason) && wr.call === 'Call a Pro? 247company.fi', JSON.stringify(wr));
   }
 
   // --- Mykistys säilyy
